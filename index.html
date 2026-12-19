@@ -1,0 +1,635 @@
+<!-- CRM V22 -->
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CRM"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1267d6"><title>CRM – zarządzanie sprzedażą i zadaniami – V OSTATECZNA</title><meta name="author" content="Konrad Pilarczyk"><meta name="copyright" content="Stworzone przez Konrad Pilarczyk – własność intelektualna – brak możliwości zmian i kopiowania">
+<style>
+:root{--b:#1267d6;--b2:#eaf4ff;--o:#f3a34b;--o2:#fff3e5;--g:#43a866;--g2:#eaf8ee;--ink:#172554;--muted:#667085;--line:#e4e9f0;--bg:#f5f7fb;--r:#d92d20}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182230;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}header{background:linear-gradient(135deg,#0d5fca,#1683e8);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:20;box-shadow:0 3px 14px #0002}.top{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:10px;align-items:center}.brand b{font-size:20px}.brand small{display:block;opacity:.85;font-size:12px}.user{background:#ffffff2e;padding:9px 12px;border-radius:20px;font-weight:800}.nav{display:flex;gap:6px;overflow:auto;margin-top:11px}.nav button{white-space:nowrap;background:#ffffff1c;color:#fff;padding:9px 12px;border-radius:10px;font-weight:750}.nav button.active{background:#fff;color:var(--b)}main{max-width:1450px;margin:auto;padding:16px 14px 80px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.head h1{margin:0;color:var(--ink);font-size:25px}.sub{color:var(--muted);margin:3px 0}.primary{background:var(--b);color:#fff;border-radius:11px;padding:11px 15px;font-weight:800}.secondary{background:#eef1f5;color:#344054;border-radius:10px;padding:9px 12px;font-weight:700}.danger{background:#feeceb;color:#b42318;border-radius:10px;padding:9px 12px;font-weight:800}.plus{width:42px;height:42px;border-radius:50%;background:#e8f2ff;color:var(--b);font-size:27px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 9px #102a4310}.contacts{border-left:5px solid var(--o)}.blue{border-left:5px solid #65b6df}.green{border-left:5px solid var(--g)}.section{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.section h2{margin:0;color:var(--ink);font-size:19px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.kpi{padding:13px;border-radius:13px;background:var(--b2)}.kpi b{display:block;font-size:21px;color:var(--ink)}.kpi span{font-size:12px;color:var(--muted)}.search{width:100%;padding:12px;border:1px solid #ccd5e1;border-radius:11px;margin-bottom:11px}.home-nav-card{cursor:pointer;transition:transform .15s,box-shadow .15s}.home-nav-card:active{transform:scale(.99)}.home-nav-arrow{font-size:38px;line-height:1;color:#1769d5;font-weight:700}.company-picker{position:relative}.company-suggestions{display:none;position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #d6deea;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.12);overflow:hidden}.company-suggestion{padding:10px 12px;cursor:pointer;border-bottom:1px solid #edf1f6}.company-suggestion:last-child{border-bottom:0}.company-suggestion strong,.company-suggestion span{display:block}.company-suggestion span{font-size:12px;color:#718096;margin-top:3px}.empty-suggestion{color:#718096;cursor:default}.company-filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:11px}.company-filters select{width:100%;padding:12px;border:1px solid #ccd5e1;border-radius:11px;background:#fff;color:#344054}.row>div:first-child{min-width:0}@media(max-width:560px){.company-filters{grid-template-columns:1fr}}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}.row strong{font-size:15px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.pill{display:inline-block;padding:4px 8px;border-radius:14px;font-size:11px;font-weight:800;background:#eef2f7}.orange{background:var(--o2);color:#9a560c}.bluepill{background:#e7f2ff;color:#075bb9}.greenpill{background:#e7f7ec;color:#18763a}.field{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13px;margin-bottom:9px}.field input,.field select,.field textarea{padding:11px;border:1px solid #ccd5e1;border-radius:10px;background:#fff}.field textarea{min-height:100px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{padding:11px 0;border-bottom:1px solid var(--line)}.note:last-child{border-bottom:0}.note small{color:var(--muted)}.modal{display:none;position:fixed;inset:0;background:#0007;z-index:50;padding:15px;align-items:center;justify-content:center}.modalbox{background:#fff;border-radius:18px;width:min(650px,100%);max-height:91vh;overflow:auto;padding:18px;position:relative}.modal-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:#eef1f5;color:#344054;font-size:25px;font-weight:800}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.confirm{background:#fff;border-radius:16px;padding:20px;width:min(430px,100%)}.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;overflow:auto}.column{min-width:220px;background:#f3f6fa;border-radius:14px;padding:10px}.column:nth-child(2){background:#edf6ff}.column:nth-child(3){background:#eef9f0}.column:nth-child(4){background:#fff8df;border:1px solid #e6c85c}.column:nth-child(5){background:#fff0f0;border:1px solid #e3a1a1}.opp.win{border-left:5px solid #d4a72c}.opp.loss{border-left:5px solid #d92d20}.task-click{cursor:pointer}.task-click:active{transform:scale(.995)}.overdue-panel{border-left:5px solid var(--r)}.redpill{background:#feeceb;color:#b42318}.completed-event{opacity:.55;text-decoration:line-through;background:#edf0f3;border-left-color:#98a2b3}.overdue{background:#fff0f0!important;border-color:#ef9a9a!important;color:#b42318}.overdue small,.overdue .sub{color:#b42318!important}.colhead{font-weight:800}.sum{font-size:12px;color:#17733a;margin:3px 0 10px;font-weight:800}.opp{background:#fff;cursor:pointer;border:1px solid #dfe7e2;border-radius:12px;padding:11px;margin-bottom:8px;cursor:pointer}.opp b{display:block}.money{font-weight:800;margin-top:6px}.margin{font-size:12px;color:#667085}.calwrap{overflow:auto}.cal{min-width:780px;display:grid;grid-template-columns:62px repeat(5,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}.calhead{padding:9px;text-align:center;font-weight:800;background:var(--b2);border-right:1px solid var(--line)}.time{height:30px;padding:5px 6px;font-size:10px;color:var(--muted);border-top:1px solid var(--line);border-right:1px solid var(--line)}.slot{height:30px;border-top:1px solid var(--line);border-right:1px solid var(--line);background:#fff}.slot:hover{background:#f0f8ff}.event{margin:2px;padding:4px;background:#dceeff;border-left:3px solid var(--b);border-radius:6px;font-size:10px;min-height:25px;overflow:hidden}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#172554;color:#fff;padding:11px 15px;border-radius:12px;display:none;z-index:80;font-weight:700}@media(max-width:850px){.grid4{grid-template-columns:repeat(2,1fr)}.kanban{grid-template-columns:repeat(5,220px)}}@media(max-width:560px){.grid2,.formgrid{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.head h1{font-size:22px}}
+
+.home-company-logo{width:44px;height:44px;flex:0 0 44px;border-radius:10px;overflow:hidden;background:#eef3fb;border:2px solid #e4ecf7;display:flex;align-items:center;justify-content:center;color:#1670d8;font-size:20px;font-weight:800}
+.home-company-logo img{width:100%;height:100%;object-fit:cover}
+.company-title-row{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.company-logo-wrap{width:78px;height:78px;flex:0 0 78px;border-radius:50%;cursor:pointer;overflow:hidden}
+.company-logo{width:78px;height:78px;border-radius:50%;object-fit:cover;background:#eef3fb;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#1670d8;border:3px solid #e4ecf7}
+.company-logo.empty{border:3px dashed #9db4d4;background:#f4f7fb}
+.upload-box{display:flex;align-items:center;justify-content:center;min-height:130px;border:2px dashed #b9c9df;border-radius:22px;background:#f7f9fc;color:#1670d8;font-size:20px;font-weight:800;cursor:pointer;margin-top:18px}
+.upload-box input{display:none}
+
+.brand{background:none;color:#fff;text-align:left;border:0;padding:0}
+.brand-logo{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#fff}
+.brand-mark{font-size:30px;display:inline-block;width:44px;text-align:center}
+.brand b{font-size:20px}.brand small{display:block;opacity:.85;font-size:12px}
+.analysis-filters{display:grid;grid-template-columns:1fr;gap:12px}
+.analysis-bars{display:flex;align-items:flex-end;gap:12px;height:250px;padding:20px 10px 0;border-bottom:1px solid var(--line)}
+.analysis-bar-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.analysis-bar{width:min(68px,75%);min-height:4px;border-radius:10px 10px 0 0;background:var(--b)}
+.analysis-bar.win{background:#d4a72c}.analysis-bar.loss{background:#d92d20}
+.analysis-bar-label{font-size:11px;font-weight:800;text-align:center;margin-top:7px}.analysis-bar-value{font-size:11px;color:var(--muted);margin-bottom:4px}
+.analysis-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.analysis-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--b)}
+.analysis-dot.win{background:#d4a72c}.analysis-dot.loss{background:#d92d20}
+.report-brand{display:flex;align-items:center;gap:14px}.report-logo{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#eef3fb}.report-meta{font-size:13px;color:var(--muted)}
+
+.analysis-summary{margin-bottom:14px}
+.analysis-filter-card{margin-bottom:14px}
+@media(min-width:800px){
+  .analysis-filters{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media(max-width:799px){
+  .analysis-filters .field{width:100%}
+  .analysis-bars{overflow:hidden;gap:7px;padding-left:4px;padding-right:4px}
+  .analysis-bar{width:70%}
+  .analysis-bar-label{font-size:10px;line-height:1.15}
+}
+
+.industry-pie-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.industry-pie{width:220px;height:220px;border-radius:50%;background:conic-gradient(#2f80ed 0deg 360deg);flex:0 0 auto}
+.industry-legend{display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));gap:9px 18px;flex:1}
+.industry-item{display:flex;align-items:center;gap:7px;font-size:13px}
+.industry-dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+
+body.readonly .brand,body.readonly .user{pointer-events:none;cursor:default}
+body.readonly .primary,body.readonly .secondary,body.readonly .danger,body.readonly .plus,body.readonly .upload-box,body.readonly .modalactions{display:none!important}
+body.readonly input,body.readonly select,body.readonly textarea{pointer-events:none;background:#f4f6f8}
+</style>
+<style id="ip-footer-style">
+.ip-footer{margin:28px 0 0;padding:18px 12px 24px;text-align:center;border-top:1px solid #dfe5ec;color:#667085;font-size:12px;line-height:1.55;user-select:none;-webkit-user-select:none}
+.ip-footer strong{display:block;color:#344054;font-size:13px}
+</style>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script></head><body>
+<header><div class="top"><button class="brand" onclick="editBrand()" title="Ustaw nazwę i logo CRM"><div id="brandLogo">${crmBrand.logo?`<img class="brand-logo" src="${crmBrand.logo}" alt="Logo CRM">`:`<span class="brand-mark">◇</span>`}</div><div><b id="brandName">${esc(crmBrand.name)}</b><small id="brandSubtitle">${esc(crmBrand.subtitle||'')}</small></div></button><button class="user" id="userBtn" onclick="editProfile()" title="Edytuj dane użytkownika">KP</button></div><div class="nav" id="nav"></div></header>
+<main id="app"></main>
+<footer class="ip-footer" aria-label="Informacja o własności intelektualnej">
+<strong>Stworzone przez Konrad Pilarczyk</strong>
+Własność intelektualna – brak możliwości zmian i kopiowania
+</footer>
+<div class="modal" id="modal"><div class="modalbox" id="modalbox"></div></div><div class="toast" id="toast"></div>
+<!-- CRM READONLY SNAPSHOT --><!-- IOS_CRM_EMBEDDED_SNAPSHOT -->
+<script id="iosEmbeddedSnapshot">window.__CRM_EMBEDDED_SNAPSHOT__=null;</script>
+<script>
+const READ_ONLY=!!window.__CRM_READONLY__;
+const READ_ONLY_SNAPSHOT=window.__CRM_SNAPSHOT__||null;
+if(READ_ONLY)document.body.classList.add('readonly');
+const KEY='CRM_KONRAD_PILARCZYK_CRM_DATA';
+const USER_KEY='CRM_KONRAD_PILARCZYK_USER';
+const BRAND_KEY='CRM_KONRAD_PILARCZYK_BRAND';
+let userProfile;try{userProfile=READ_ONLY&&READ_ONLY_SNAPSHOT?READ_ONLY_SNAPSHOT.userProfile:JSON.parse(localStorage.getItem(USER_KEY)||'null')}catch(e){userProfile=null}
+if(!userProfile)userProfile={name:'Konrad Pilarczyk',initials:'KP',position:'Użytkownik'};
+const saveUser=()=>{if(!READ_ONLY)localStorage.setItem(USER_KEY,JSON.stringify(userProfile))};
+let crmBrand;try{crmBrand=READ_ONLY&&READ_ONLY_SNAPSHOT?READ_ONLY_SNAPSHOT.crmBrand:JSON.parse(localStorage.getItem(BRAND_KEY)||'null')}catch(e){crmBrand=null}
+if(!crmBrand)crmBrand={name:'CRM',subtitle:'zarządzanie sprzedażą i zadaniami',logo:''};
+const persistBrand=()=>{if(!READ_ONLY)localStorage.setItem(BRAND_KEY,JSON.stringify(crmBrand))};
+let db;try{db=READ_ONLY&&READ_ONLY_SNAPSHOT?READ_ONLY_SNAPSHOT.db:JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){db=null}
+if(!db)db={companies:[],tasks:[],opps:[],notes:[]};
+/* V18: zachowaj dane z V17 i dodaj ONLYBIO.LIFE, jeśli nie istnieje. */
+if(!READ_ONLY&&!db.companies.some(c=>String(c.nip||'').replace(/\D/g,'')==='9562303561')){
+  db.companies.push({
+    id:'onlybio-9562303561',
+    name:'ONLYBIO.LIFE S.A.',
+    nip:'9562303561',
+    street:'Jakóba Hechlińskiego 6',
+    city:'Bydgoszcz',
+    postal:'85-825',
+    country:'Polska',
+    province:'kujawsko-pomorskie',
+    industry:'Beauty',
+    logo:'',
+    people:[]
+  });
+  localStorage.setItem(KEY,JSON.stringify(db));
+}
+
+db.companies.forEach(c=>{if(c.industry===undefined)c.industry=''});db.opps.forEach(o=>{if(o.personId===undefined)o.personId=''});
+// Migracja starych zadań do przedziału czasowego start–koniec.
+(db.tasks||[]).forEach(t=>{if(!t.startTime)t.startTime=t.time||'10:00';if(!t.endTime){let [h,m]=t.startTime.split(':').map(Number);m+=30;h+=Math.floor(m/60);m%=60;t.endTime=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}});
+const taskStart=t=>t.startTime||t.time||'00:00';
+const taskEnd=t=>t.endTime||t.startTime||t.time||'00:00';
+const taskDateTime=(t,which='end')=>new Date(`${t.date}T${which==='start'?taskStart(t):taskEnd(t)}:00`);
+const taskOverdue=t=>!t.completed&&t.date&&taskDateTime(t,'end')<new Date();
+const taskCloseDeadline=t=>new Date(taskDateTime(t,'end').getTime()+3*24*60*60*1000);
+const taskCanComplete=t=>!t.completed&&new Date()<=taskCloseDeadline(t);
+const taskLabel=t=>t.activityType||'Zadanie';
+const stages=['Potencjalny','Zapytanie','Oferta','Zamknięte wygrane','Zamknięte przegrane'];
+const lostReasons=['Za drogo','Brak kontaktu','Czas realizacji'];
+const wonReasons=['Czas realizacji','Cena','Dobra relacja','Wszystko'];
+const industries=['Beauty','Copaker','Pośrednik','Przemysłowa','Spożywcza','Logistyczna','OTC/pharma'];
+let tab='home',dragId=null;
+const save=()=>{if(!READ_ONLY)localStorage.setItem(KEY,JSON.stringify(db))};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>document.getElementById(id)?.value?.trim()||'';
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1900)}
+function openModal(h){document.getElementById('modalbox').innerHTML='<button class="modal-x" onclick="closeModal()">×</button>'+h;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function askDelete(type,id){
+ let label=type==='company'?'firmę':type==='person'?'osobę kontaktową':'szansę sprzedaży';
+ openModal(`<div class="confirm"><h2>Usunąć ${label}?</h2><p>Tej operacji nie można cofnąć.</p><div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="danger" onclick="deleteItem('${type}','${id}')">Tak, usuń</button></div></div>`);
+}
+function deleteItem(type,id){
+ if(type==='company'){db.companies=db.companies.filter(c=>c.id!==id);db.tasks=db.tasks.filter(t=>t.companyId!==id);db.opps=db.opps.filter(o=>o.companyId!==id);db.notes=db.notes.filter(n=>n.companyId!==id)}
+ if(type==='person'){let c=db.companies.find(c=>c.id===personCompany(id));if(c)c.people=(c.people||[]).filter(p=>p.id!==id);db.tasks=db.tasks.filter(t=>t.personId!==id);db.notes=db.notes.filter(n=>n.personId!==id)}
+ if(type==='opp'){db.opps=db.opps.filter(o=>o.id!==id)}
+ save();closeModal();render();toast('Usunięto');
+}
+function personCompany(pid){let c=db.companies.find(c=>(c.people||[]).some(p=>p.id===pid));return c?.id}
+function nav(){let items=[['home','Pulpit'],['companies','Firmy'],['people','Osoby kontaktowe'],['calendar','Kalendarz'],['kanban','Sprzedaż'],['analysis','Analiza'],['notes','Notatki'],['reports','Raporty']];document.getElementById('nav').innerHTML=items.map(x=>`<button class="${tab===x[0]?'active':''}" onclick="tab='${x[0]}';render()">${x[1]}</button>`).join('')}
+function render(){nav();document.getElementById('app').innerHTML={home,companies,people,calendar,kanban,analysis,notes,reports}[tab]();let u=document.getElementById('userBtn');if(u)u.textContent=userProfile.initials;renderBrand()}
+function home(){
+  let pipeline=db.opps.filter(o=>o.stage<4).reduce((s,o)=>s+(+o.value||0),0);
+  const active=db.tasks.filter(t=>!t.completed);
+  const overdue=active.filter(taskOverdue).sort((a,b)=>taskDateTime(a,'end')-taskDateTime(b,'end'));
+  const upcoming=active.filter(t=>!taskOverdue(t)).sort((a,b)=>taskDateTime(a,'start')-taskDateTime(b,'start'));
+  const taskCard=(t,red=false)=>`<div class="note task-click ${red?'overdue':''}" onclick="showTask('${t.id}')"><b>${esc(t.desc)}</b><br><small>${esc(t.date)} ${esc(taskStart(t))}–${esc(taskEnd(t))} · ${esc(taskLabel(t))}</small>${t.companyId?`<br><small>${esc(db.companies.find(c=>c.id===t.companyId)?.name||'')}</small>`:'<br><small>Ogólne</small>'}</div>`;
+  return `<div class="head"><div><h1>Dzień dobry, ${esc(userProfile.name.split(' ')[0]||userProfile.name)} 👋</h1><p class="sub">${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><div class="actions"><button class="secondary" onclick="exportSupervisorPreview()">↗ Podgląd dla przełożonego</button><button class="primary" onclick="quickAdd()">＋ Dodaj</button></div></div>
+  <div class="card blue" style="margin-top:13px"><div class="section"><div><h2>Kopia dla przełożonego</h2><p class="sub">Pełna kopia CRM jako klikalny HTML bez możliwości edycji.</p></div><button class="plus" onclick="exportSupervisorPreview()">↗</button></div></div>
+  <div class="grid4"><div class="kpi"><b>${db.companies.length}</b><span>Firmy</span></div><div class="kpi"><b>${db.companies.reduce((n,c)=>n+(c.people||[]).length,0)}</b><span>Osoby kontaktowe</span></div><div class="kpi"><b>${db.opps.filter(o=>o.stage<4).length}</b><span>Otwarte szanse</span></div><div class="kpi"><b>${pipeline.toLocaleString('pl-PL')} zł</b><span>Pipeline</span></div></div>
+  <div class="grid2" style="margin-top:13px">
+    <div class="card task-panel overdue-panel"><div class="section"><h2>Przeterminowane <span class="pill redpill">${overdue.length}</span></h2></div>${overdue.slice(0,20).map(t=>taskCard(t,true)).join('')||'<p class="sub">Brak przeterminowanych zadań.</p>'}</div>
+    <div class="card task-panel blue"><div class="section"><h2>Mamy czas <span class="pill bluepill">${upcoming.length}</span></h2><button class="plus" onclick="addTask()">＋</button></div>${upcoming.slice(0,20).map(t=>taskCard(t,false)).join('')||'<p class="sub">Brak aktywnych zadań.</p>'}</div>
+  </div>
+  <div class="grid2">
+    <div class="card contacts home-nav-card" onclick="tab='companies';render()"><div class="section"><h2>Firmy</h2><span class="home-nav-arrow">›</span></div><p class="sub">Przejdź do listy firm i zarządzaj klientami.</p></div>
+    <div class="card green home-nav-card" onclick="tab='kanban';render()"><div class="section"><h2>Sprzedaż</h2><span class="home-nav-arrow">›</span></div><p class="sub">Przejdź do Kanbanu sprzedaży i zarządzaj szansami.</p></div>
+  </div>`;
+}
+const provinces=['dolnośląskie','kujawsko-pomorskie','lubelskie','lubuskie','łódzkie','małopolskie','mazowieckie','opolskie','podkarpackie','podlaskie','pomorskie','śląskie','świętokrzyskie','warmińsko-mazurskie','wielkopolskie','zachodniopomorskie'];
+function companyRows(arr){return arr.map(c=>`<div class="row" onclick="showCompany('${c.id}')" style="cursor:pointer"><div style="display:flex;align-items:center;gap:12px;min-width:0">${c.logo?`<img src="${c.logo}" style="width:44px;height:44px;flex:0 0 44px;border-radius:10px;object-fit:cover;background:#eef3fb">`:`<div style="width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:#eef3fb;display:flex;align-items:center;justify-content:center;color:#8aa0bd;font-weight:800">＋</div>`}<div style="min-width:0"><strong>${esc(c.name)}</strong> <span class="pill orange">${(c.people||[]).length}/6</span><br><span class="sub">${esc(c.nip)} · ${esc(c.city||'')}</span></div></div></div>`).join('')||'<p class="sub">Brak firm.</p>'}
+function companies(){return `<div class="head"><div><h1>Firmy</h1><p class="sub">Najpierw firma, potem osoby kontaktowe powiązane z firmą.</p></div><button class="primary" onclick="addCompany()">＋ Dodaj firmę</button></div><div class="card contacts"><input class="search" id="fq" oninput="filterCompanies()" placeholder="Szukaj firmy, NIP, miejscowość..."><div class="company-filters"><select id="fc_city" onchange="filterCompanies()"><option value="">Wszystkie miasta</option>${[...new Set(db.companies.map(c=>c.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl')).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select><select id="fc_province" onchange="filterCompanies()"><option value="">Wszystkie województwa</option>${provinces.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select><select id="fc_country" onchange="filterCompanies()"><option value="">Wszystkie kraje</option>${[...new Set(db.companies.map(c=>c.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl')).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></div><div id="companyList">${companyRows(db.companies)}</div></div>`}
+function filterCompanies(){let q=val('fq').toLowerCase();let city=val('fc_city'),province=val('fc_province'),country=val('fc_country');document.getElementById('companyList').innerHTML=companyRows(db.companies.filter(c=>(!q||JSON.stringify(c).toLowerCase().includes(q))&&(!city||c.city===city)&&(!province||c.province===province)&&(!country||c.country===country)))}
+function companyForm(c={}){
+return `<h2>${c.id?'Edytuj firmę':'＋ Nowa firma'}</h2><div class="formgrid"><label class="field">Nazwa firmy<input id="co_name" value="${esc(c.name||'')}"></label><label class="field">NIP <span style="color:#d92d20">*</span><input id="co_nip" required value="${esc(c.nip||'')}"></label><label class="field">Ulica<input id="co_street" value="${esc(c.street||'')}"></label><label class="field">Miejscowość<input id="co_city" value="${esc(c.city||'')}"></label><label class="field">Kod pocztowy<input id="co_zip" value="${esc(c.zip||'')}"></label><label class="field">Kraj<input id="c_country" value="${esc(c?.country||'Polska')}" oninput="toggleProvinceField()"></label><label class="field">Województwo<select id="c_voiv"><option value="">Wybierz województwo</option>${['dolnośląskie','kujawsko-pomorskie','lubelskie','lubuskie','łódzkie','małopolskie','mazowieckie','opolskie','podkarpackie','podlaskie','pomorskie','śląskie','świętokrzyskie','warmińsko-mazurskie','wielkopolskie','zachodniopomorskie'].map(v=>`<option value="${v}" ${c?.province===v||c?.voiv===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="field">Branża<select id="c_industry"><option value="">Wybierz branżę</option>${industries.map(x=>`<option value="${esc(x)}" ${c?.industry===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label></div><div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveCompany('${c.id||''}')">Zapisz firmę</button></div>`}
+function toggleProvinceField(){const country=val('c_country').trim().toLowerCase();const el=document.getElementById('c_voiv');if(el)el.disabled=country!=='polska'&&country!=='poland';}
+function addCompany(c={}){openModal(companyForm(c));setTimeout(toggleProvinceField,0)}
+
+function saveCompany(id){let o={name:val('co_name'),nip:val('co_nip'),street:val('co_street'),city:val('co_city'),zip:val('co_zip'),country:val('co_country'),province:val('c_voiv'),industry:val('c_industry')};if(!o.name){toast('Podaj nazwę firmy');return}if(!o.nip.trim()){toast('NIP jest wymagany');document.getElementById('co_nip')?.focus();return}if(db.companies.some(c=>(c.name.toLowerCase()===o.name.toLowerCase()|| (o.nip&&c.nip===o.nip))&&c.id!==id)){toast('BŁĄD: taka firma lub NIP już istnieje');return}if(id){let c=db.companies.find(x=>x.id===id);Object.assign(c,o)}else{o.id=crypto.randomUUID();o.people=[];o.logo='';db.companies.push(o)}save();closeModal();render();if(id)showCompany(o.id);else showCompany(o.id);toast('Firma zapisana')}
+function people(){let all=db.companies.flatMap(c=>(c.people||[]).map(p=>({...p,companyId:c.id,companyName:c.name,companyLogo:c.logo||''})));return `<div class="head"><div><h1>Osoby kontaktowe</h1><p class="sub">Każda osoba jest powiązana z konkretną firmą.</p></div><button class="primary" onclick="addPerson()">＋ Dodaj osobę</button></div><div class="card contacts">${all.map(p=>`<div class="row" onclick="showPerson('${p.id}')" style="cursor:pointer"><div style="display:flex;align-items:center;gap:12px;min-width:0">${p.companyLogo?`<img src="${p.companyLogo}" style="width:44px;height:44px;flex:0 0 44px;border-radius:10px;object-fit:cover;background:#eef3fb">`:`<div style="width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:#eef3fb;display:flex;align-items:center;justify-content:center;color:#8aa0bd;font-weight:800">＋</div>`}<div style="min-width:0"><strong>${esc(p.name)}</strong><br><span class="sub">${esc(p.position||'')} · <b>${esc(p.companyName)}</b><br>${esc(p.phone||'')} ${p.email?'· '+esc(p.email):''}</span></div></div></div>`).join('')||'<p class="sub">Brak osób kontaktowych. Dodaj pierwszą osobę.</p>'}</div>`}
+
+function showCompany(id){let c=db.companies.find(x=>x.id===id);if(!c)return;openModal(`<div class="company-title-row"><div class="company-logo-wrap" onclick="changeCompanyLogo('${id}')" title="Dodaj / zmień logo">${c.logo?`<img class="company-logo" src="${c.logo}" alt="Logo firmy">`:`<div class="company-logo empty">＋</div>`}</div><div><h2>${esc(c.name)}</h2><p class="sub">${esc(c.street)}, ${esc(c.zip)} ${esc(c.city)}, ${esc(c.province)}, ${esc(c.country)}</p></div></div><div class="actions"><button class="secondary" onclick="addCompany(${JSON.stringify(c).replace(/"/g,'&quot;')})">Edytuj firmę</button><button class="danger" onclick="askDelete('company','${id}')">Usuń firmę</button></div><div class="section" style="margin-top:18px"><h2>Osoby kontaktowe <span class="pill bluepill">${(c.people||[]).length}/6</span></h2>${(c.people||[]).length<6?`<button class="plus" onclick="addPerson('${id}')">＋</button>`:'<span class="sub">Limit 6 osób</span>'}</div>${(c.people||[]).map(p=>`<div class="row" onclick="showPerson('${p.id}')" style="cursor:pointer"><div><strong>${esc(p.name)}</strong><br><span class="sub">${esc(p.position||'')} · ${esc(p.phone||'')} · ${esc(p.email||'')}</span></div></div>`).join('')||'<p class="sub">Dodaj pierwszą osobę kontaktową przyciskiem ＋.</p>'}<div class="section" style="margin-top:18px"><h2>Szanse sprzedaży</h2><button class="plus" onclick="addOpp(0,'${id}')">＋</button></div>${db.opps.filter(o=>o.companyId===id||o.parentCompanyId===id).map(o=>`<div class="row" onclick="showOpp('${o.id}')" style="cursor:pointer"><div><strong>${esc(o.name)}</strong><br><span class="money">${(+o.value||0).toLocaleString('pl-PL')} zł · marża ${(+o.margin||0).toLocaleString('pl-PL')} zł / ${(+o.marginPct||0)}%</span><br><span class="sub">${o.parentCompanyId?`Podrzędna: ${esc(db.companies.find(x=>x.id===o.companyId)?.name||'')} · Nadrzędna: ${esc(db.companies.find(x=>x.id===o.parentCompanyId)?.name||'')}`:`Firma: ${esc(db.companies.find(x=>x.id===o.companyId)?.name||'')}`}</span></div></div>`).join('')||'<p class="sub">Brak szans.</p>'}<div class="section" style="margin-top:18px"><h2>Notatki</h2><button class="plus" onclick="addNote('${id}')">＋</button></div>${db.notes.filter(n=>n.companyId===id).slice().reverse().map(n=>`<div class="note"><b>${esc(n.date)}</b> · ${esc(n.personName||'')}<br>${esc(n.text)}</div>`).join('')||'<p class="sub">Brak notatek.</p>'}<div class="section" style="margin-top:18px"><h2>Zadania</h2><button class="plus" onclick="addTask('${id}')">＋</button></div>${db.tasks.filter(t=>t.companyId===id).map(t=>`<div class="note task-click ${taskOverdue(t)?'overdue':''}" onclick="showTask('${t.id}')"><b>${esc(t.desc)}</b><br><small>${esc(t.date)} ${esc(taskStart(t))}–${esc(taskEnd(t))} · ${esc(taskLabel(t))}${taskOverdue(t)?' · PRZETERMINOWANE':''}</small></div>`).join('')||'<p class="sub">Brak zadań.</p>'}<div class="modalactions"><button class="secondary" onclick="closeModal()">Zamknij</button></div>`)}
+function changeCompanyLogo(id){
+  const c=db.companies.find(x=>x.id===id);if(!c)return;
+  openModal(`<h2>Logo firmy</h2><p class="sub">Wybierz zdjęcie logo z telefonu lub pliku.</p><label class="upload-box"><span>＋ Dodaj zdjęcie</span><input id="company_logo_file" type="file" accept="image/*" onchange="readCompanyLogo('${id}',this)"></label>${c.logo?`<div class="modalactions"><button class="danger" onclick="removeCompanyLogo('${id}')">Usuń logo</button></div>`:''}`);
+}
+function readCompanyLogo(id,input){
+  const file=input.files&&input.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Wybierz plik graficzny');return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const data=canvas.toDataURL('image/jpeg',0.88);
+      const c=db.companies.find(x=>x.id===id);if(!c)return;
+      c.logo=data;save();closeModal();render();showCompany(id);toast('Logo zapisane');
+    };
+    img.onerror=()=>toast('Nie udało się odczytać zdjęcia');
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removeCompanyLogo(id){
+  const c=db.companies.find(x=>x.id===id);if(!c)return;
+  c.logo='';save();closeModal();showCompany(id);toast('Logo usunięte')
+}
+function showPerson(id){
+  let found=null,company=null;
+  for(const c of db.companies){
+    const p=(c.people||[]).find(x=>x.id===id);
+    if(p){found=p;company=c;break}
+  }
+  if(!found)return;
+  const notes=db.notes.filter(n=>n.personId===id);
+  const tasks=db.tasks.filter(t=>t.personId===id);
+  openModal(`<h2>${esc(found.name)}</h2>
+  <p class="sub"><b>${esc(company?.name||'')}</b></p>
+  <div class="card" style="margin-top:14px">
+    <p><b>Stanowisko:</b> ${esc(found.position||'—')}</p>
+    <p><b>Telefon:</b> ${esc(found.phone||'—')}</p>
+    <p><b>E-mail:</b> ${esc(found.email||'—')}</p>
+  </div>
+  <div class="modalactions">
+    <button class="secondary" onclick="addPerson('${company.id}','${found.id}')">Edytuj osobę</button>
+    <button class="danger" onclick="askDelete('person','${found.id}')">Usuń osobę</button>
+  </div>
+  <div class="section" style="margin-top:18px"><h2>Notatki <button class="plus" onclick="addNote('${company.id}','${found.id}')">＋</button></h2></div>
+  ${notes.slice().reverse().map(n=>`<div class="note"><b>${esc(n.date)}</b><br>${esc(n.text)}</div>`).join('')||'<p class="sub">Brak notatek.</p>'}
+  <div class="section" style="margin-top:18px"><h2>Zadania <button class="plus" onclick="addTask('${company.id}','${found.id}')">＋</button></h2></div>
+  ${tasks.map(t=>`<div class="note task-click ${taskOverdue(t)?'overdue':''}" onclick="showTask('${t.id}')"><b>${esc(t.desc)}</b><br><small>${esc(t.date)} ${esc(taskStart(t))}–${esc(taskEnd(t))} · ${esc(taskLabel(t))}${taskOverdue(t)?' · PRZETERMINOWANE':''}</small></div>`).join('')||'<p class="sub">Brak zadań.</p>'}`);
+}
+function addPerson(cid='',pid=''){let c=db.companies.find(x=>x.id===cid),p=(c?.people||[]).find(x=>x.id===pid)||{};if(!c){openModal(`<h2>＋ Dodaj osobę kontaktową</h2><p class="sub"><span style="color:#d92d20">*</span> Telefon i e-mail są wymagane.</p><label class="field">Firma<select id="pe_company">${db.companies.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label><div class="formgrid"><label class="field">Imię i nazwisko<input id="pe_name"></label><label class="field">Stanowisko<input id="pe_position"></label><label class="field">Telefon <span style="color:#d92d20">*</span><input id="pe_phone" required></label><label class="field">E-mail <span style="color:#d92d20">*</span><input id="pe_email" required></label></div><div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="savePerson('', '')">Zapisz</button></div>`);return}openModal(`<h2>${pid?'Edytuj osobę kontaktową':'＋ Dodaj osobę kontaktową'}</h2><p class="sub">Firma: <b>${esc(c.name)}</b></p><div class="formgrid"><label class="field">Imię i nazwisko<input id="pe_name" value="${esc(p.name||'')}"></label><label class="field">Stanowisko<input id="pe_position" value="${esc(p.position||'')}"></label><label class="field">Telefon<input id="pe_phone" value="${esc(p.phone||'')}"></label><label class="field">E-mail<input id="pe_email" value="${esc(p.email||'')}"></label></div><div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="savePerson('${cid}','${pid}')">Zapisz</button></div>`)}
+function savePerson(cid,pid){if(!cid)cid=val('pe_company');let c=db.companies.find(x=>x.id===cid);if(!c){toast('Wybierz firmę');return}if(!pid&&(c.people||[]).length>=6){toast('BŁĄD: firma może mieć maksymalnie 6 osób');return}let o={name:val('pe_name'),position:val('pe_position'),phone:val('pe_phone'),email:val('pe_email')};if(!o.name){toast('Podaj imię i nazwisko');return}if(!o.phone.trim()||!o.email.trim()){toast('Telefon i e-mail są wymagane');return}if(pid)Object.assign(c.people.find(p=>p.id===pid),o);else{ o.id=crypto.randomUUID();c.people.push(o)}save();closeModal();render();showCompany(cid);toast('Osoba zapisana')}
+function addNote(cid='',pid=''){
+  let c=db.companies.find(x=>x.id===cid);
+  openModal(`<h2>＋ Dodaj notatkę</h2>
+  <label class="field">Firma<select id="no_company"><option value="">— wybierz firmę —</option>${db.companies.map(x=>`<option value="${x.id}" ${x.id===cid?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <label class="field">Osoba kontaktowa<select id="no_person"><option value="">—</option></select></label>
+  <label class="field">Treść<textarea id="no_text"></textarea></label>
+  <div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveNote()">Zapisz</button></div>`);
+  document.getElementById('no_company').onchange=updatePeople;
+  updatePeople();
+  if(c){document.getElementById('no_company').value=cid;updatePeople();if(pid)document.getElementById('no_person').value=pid}
+}
+function updatePeople(){let c=db.companies.find(x=>x.id===val('no_company'));document.getElementById('no_person').innerHTML='<option value="">—</option>'+(c?.people||[]).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+function saveNote(){
+  let text=val('no_text'),cid=val('no_company'),pid=val('no_person');
+  if(!cid){toast('Powiąż z firmą');return}
+  if(!text){toast('Wpisz treść notatki');return}
+  let p=db.companies.find(c=>c.id===cid)?.people.find(p=>p.id===pid);
+  db.notes.push({id:crypto.randomUUID(),date:new Date().toLocaleString('pl-PL'),companyId:cid,personId:pid,personName:p?.name||'',text});
+  save();closeModal();render();toast('Notatka zapisana')
+}
+function taskOpportunityOptions(cid,selected=''){
+  return db.opps.filter(o=>!cid||o.companyId===cid).map(o=>`<option value="${o.id}" ${o.id===selected?'selected':''}>${esc(o.name)}</option>`).join('');
+}
+function addTask(cid='',pid='',oppId=''){
+  openModal(`<h2>＋ Dodaj zadanie</h2>
+  <label class="field">Rodzaj zadania<select id="ta_type" onchange="toggleTaskScope('ta')"><option value="Telefon / e-mail">Telefon / e-mail</option><option value="Follow-up po ofercie">Follow-up po ofercie</option><option value="Ogólne">Ogólne</option></select></label>
+  <div class="formgrid">
+    <label class="field">Opis<input id="ta_desc"></label>
+    <label class="field">Data<input id="ta_date" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
+    <label class="field">Od<input id="ta_start" type="time" value="10:00"></label>
+    <label class="field">Do<input id="ta_end" type="time" value="10:30"></label>
+  </div>
+  <div id="ta_linked">
+    <label class="field">Firma<select id="ta_company"><option value="">— wybierz firmę —</option>${db.companies.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+    <label class="field">Osoba kontaktowa<select id="ta_person"><option value="">—</option></select></label>
+    <label class="field">Szansa sprzedaży <span class="sub">(opcjonalnie)</span><select id="ta_opp"><option value="">— brak —</option>${taskOpportunityOptions(cid,oppId)}</select></label>
+  </div>
+  <p class="sub" id="ta_help">Zadanie powiązane: firma jest wymagana. Osoba i szansa są opcjonalne.</p>
+  <div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveTask()">Zapisz</button></div>`);
+  document.getElementById('ta_company').onchange=updateTaskPeopleAndOpps;
+  updateTaskPeopleAndOpps();
+  if(cid){document.getElementById('ta_company').value=cid;updateTaskPeopleAndOpps();if(pid)document.getElementById('ta_person').value=pid;if(oppId)document.getElementById('ta_opp').value=oppId}
+  toggleTaskScope('ta');
+}
+function toggleTaskScope(prefix){
+  const type=val(prefix+'_type'),linked=document.getElementById(prefix+'_linked'),help=document.getElementById(prefix+'_help');
+  const general=type==='Ogólne';
+  if(linked)linked.style.display=general?'none':'block';
+  if(help)help.textContent=general?'Zadanie ogólne nie wymaga firmy, osoby ani szansy.':'Zadanie powiązane: firma jest wymagana. Osoba i szansa są opcjonalne.';
+}
+function updateTaskPeopleAndOpps(){
+  const c=db.companies.find(x=>x.id===val('ta_company'));
+  const p=document.getElementById('ta_person'),o=document.getElementById('ta_opp');
+  if(p)p.innerHTML='<option value="">—</option>'+(c?.people||[]).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  if(o)o.innerHTML='<option value="">— brak —</option>'+taskOpportunityOptions(c?.id||'');
+}
+function saveTask(){
+  let desc=val('ta_desc'),start=val('ta_start'),end=val('ta_end'),cid=val('ta_company'),type=val('ta_type');
+  if(!desc){toast('Wpisz opis zadania');return}
+  if(!val('ta_date')){toast('Wybierz datę');return}
+  if(!start||!end||end<=start){toast('Ustaw poprawny przedział czasu: Od < Do');return}
+  if(type!=='Ogólne'&&!cid){toast('Powiąż z firmą albo wybierz zadanie ogólne');return}
+  const task={id:crypto.randomUUID(),desc,companyId:type==='Ogólne'?'':cid,personId:type==='Ogólne'?'':val('ta_person'),opportunityId:type==='Ogólne'?'':val('ta_opp'),date:val('ta_date'),startTime:start,endTime:end,activityType:type,completed:false};
+  db.tasks.push(task);save();closeModal();render();toast('Zadanie zapisane');
+}
+function showTask(id){
+  const t=db.tasks.find(x=>x.id===id);if(!t)return;
+  const c=t.companyId?db.companies.find(x=>x.id===t.companyId):null;
+  const opp=t.opportunityId?db.opps.find(x=>x.id===t.opportunityId):null;
+  const p=c?.people?.find(x=>x.id===t.personId);
+  const deadline=taskCloseDeadline(t);
+  const can=taskCanComplete(t);
+  openModal(`<h2>${esc(t.desc)}</h2>
+  <div class="card ${taskOverdue(t)?'overdue':''}" style="margin-top:10px">
+    <p><b>Rodzaj:</b> ${esc(taskLabel(t))}</p>
+    <p><b>Termin:</b> ${esc(t.date)} ${esc(taskStart(t))}–${esc(taskEnd(t))}</p>
+    <p><b>Firma:</b> ${esc(c?.name||'Ogólne')}</p>
+    ${p?`<p><b>Osoba:</b> ${esc(p.name)}</p>`:''}
+    ${opp?`<p><b>Szansa:</b> ${esc(opp.name)}</p>`:''}
+    ${!t.completed?`<p class="sub">Można zamknąć do: ${deadline.toLocaleDateString('pl-PL')}</p>`:`<p><b>Wykonane:</b> ${esc(t.completedAt||'')}</p>`}
+  </div>
+  <div class="modalactions">
+    <button class="secondary" onclick="closeModal()">Zamknij</button>
+    <button class="danger" onclick="askDelete('task','${t.id}')">Usuń</button>
+    ${t.completed?'':`<button class="${can?'primary':'secondary'}" ${can?'':'disabled'} onclick="${can?`completeTask('${t.id}')`:''}">${can?'✓ Wykonane':'Termin zamknięcia minął'}</button>`}
+  </div>`);
+}
+function completeTask(id){
+  const t=db.tasks.find(x=>x.id===id);if(!t)return;
+  if(!taskCanComplete(t)){toast('Zadanie można zamknąć maksymalnie 3 dni po terminie');return}
+  t.completed=true;t.completedAt=new Date().toLocaleString('pl-PL');save();closeModal();render();toast('Zadanie zamknięte');
+}
+function calendar(){
+  let days=['Pon','Wt','Śr','Czw','Pt'],html='<div class="cal"><div class="calhead">Czas</div>'+days.map(d=>`<div class="calhead">${d}</div>`).join('');
+  for(let h=6;h<18;h++)for(let m=0;m<60;m+=15){
+    let tm=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+    html+=`<div class="time">${m===0?tm:''}</div>`+days.map((_,di)=>{
+      let events=db.tasks.filter(t=>taskStart(t)===tm&&new Date(t.date+'T00:00:00').getDay()===di+1);
+      return `<div class="slot" onclick="slot('${tm}',${di})">${events.map(ev=>`<div class="event ${taskOverdue(ev)?'overdue':''} ${ev.completed?'completed-event':''}" onclick="event.stopPropagation();showTask('${ev.id}')"><b>${esc(ev.desc)}</b><br><small>${esc(taskStart(ev))}–${esc(taskEnd(ev))}</small></div>`).join('')}</div>`;
+    }).join('')
+  }
+  html+='</div>';
+  return `<div class="head"><div><h1>Kalendarz</h1><p class="sub">06:00–18:00 · co 15 minut · każde zadanie jest klikalne</p></div><button class="primary" onclick="addTask()">＋ Dodaj</button></div><div class="card blue"><div class="calwrap">${html}</div></div>`
+}
+function slot(time,di){
+  let d=new Date();let diff=(di+1)-d.getDay();if(diff<0)diff+=7;d.setDate(d.getDate()+diff);
+  openModal(`<h2>＋ Zadanie – ${time}</h2>
+  <label class="field">Rodzaj zadania<select id="sl_type"><option value="Telefon / e-mail">Telefon / e-mail</option><option value="Follow-up po ofercie">Follow-up po ofercie</option><option value="Ogólne">Ogólne</option></select></label>
+  <label class="field">Opis<textarea id="sl_desc"></textarea></label>
+  <div class="formgrid"><label class="field">Od<input id="sl_start" type="time" value="${time}"></label><label class="field">Do<input id="sl_end" type="time" value="${time}"></label></div>
+  <div id="sl_linked"><label class="field">Firma<select id="sl_company"><option value="">— wybierz firmę —</option>${db.companies.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label><label class="field">Osoba kontaktowa<select id="sl_person"><option value="">—</option></select></label><label class="field">Szansa sprzedaży <span class="sub">(opcjonalnie)</span><select id="sl_opp"><option value="">— brak —</option></select></label></div>
+  <div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveSlot('${d.toISOString().slice(0,10)}','${time}')">Zapisz</button></div>`);
+  document.getElementById('sl_company').onchange=updateSlotLinks;
+  document.getElementById('sl_type').onchange=()=>{document.getElementById('sl_linked').style.display=val('sl_type')==='Ogólne'?'none':'block'};
+  updateSlotLinks();
+}
+function updateSlotLinks(){
+  const c=db.companies.find(x=>x.id===val('sl_company'));
+  const p=document.getElementById('sl_person'),o=document.getElementById('sl_opp');
+  if(p)p.innerHTML='<option value="">—</option>'+(c?.people||[]).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  if(o)o.innerHTML='<option value="">— brak —</option>'+taskOpportunityOptions(c?.id||'');
+}
+function saveSlot(date,time){
+  let desc=val('sl_desc'),start=val('sl_start')||time,end=val('sl_end'),cid=val('sl_company'),type=val('sl_type');
+  if(!desc){toast('Wpisz opis');return}
+  if(!end||end<=start){toast('Ustaw poprawny przedział czasu: Od < Do');return}
+  if(type!=='Ogólne'&&!cid){toast('Powiąż z firmą albo wybierz zadanie ogólne');return}
+  db.tasks.push({id:crypto.randomUUID(),desc,companyId:type==='Ogólne'?'':cid,personId:type==='Ogólne'?'':val('sl_person'),opportunityId:type==='Ogólne'?'':val('sl_opp'),date,startTime:start,endTime:end,activityType:type,completed:false});
+  save();closeModal();render();toast('Wydarzenie dodane');
+}
+
+function showOpp(id){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  const company=db.companies.find(c=>c.id===o.companyId);
+  const parent=o.parentCompanyId?db.companies.find(c=>c.id===o.parentCompanyId):null;
+  openModal(`<h2>${esc(o.name)}</h2>
+  <div class="card green" style="margin:8px 0 14px">
+    <h3 style="margin:0 0 8px">Przenieś szansę</h3>
+    <p class="sub">Wybierz dowolny etap. Przy wygranej lub przegranej trzeba podać powód.</p>
+    <label class="field">Etap<select id="opp_move_stage">${stages.map((s,i)=>`<option value="${i}" ${o.stage===i?'selected':''}>${i+1}. ${s}</option>`).join('')}</select></label>
+    <button class="primary" onclick="moveOppFromCard('${o.id}')">Przenieś do wybranego etapu</button>
+  </div>
+  ${o.stage===3||o.stage===4?`<div class="card" style="margin:8px 0 14px"><b>Powód zamknięcia:</b> ${esc(o.closeReason||'—')}</div>`:''}
+  <div class="card">
+    <p><b>Aktualny etap:</b> ${o.stage+1}. ${stages[o.stage]}</p>
+    <p><b>Firma podrzędna / klient:</b> ${esc(company?.name||'—')}</p>
+    <p><b>Firma nadrzędna / projekt:</b> ${esc(parent?.name||'—')}</p>
+    <p><b>Kwota:</b> ${(+o.value||0).toLocaleString('pl-PL')} zł</p>
+    <p><b>Marża:</b> ${(+o.margin||0).toLocaleString('pl-PL')} zł · ${(+o.marginPct||0)}%</p>
+    <p><b>Termin:</b> ${esc(o.date||'—')}</p>
+  </div>
+  <div class="modalactions">
+    <button class="secondary" onclick="editOpp('${o.id}')">Edytuj</button>
+    <button class="danger" onclick="askDelete('opp','${o.id}')">Usuń</button>
+  </div>`);
+}
+function moveOppFromCard(id){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  const stage=+val('opp_move_stage');
+  if(stage===o.stage){toast('Szansa jest już na tym etapie');return}
+  if(stage===3||stage===4){closeOppWithReason(id,stage);return}
+  o.stage=stage;o.closeReason='';save();closeModal();render();toast('Szansa przeniesiona');
+}
+function moveOppTo(id,stage){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  if(stage===3||stage===4){closeOppWithReason(id,stage);return}
+  o.stage=stage;o.closeReason='';save();closeModal();render();toast('Szansa przeniesiona');
+}
+function closeOppWithReason(id,stage){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  const reasons=stage===3?wonReasons:lostReasons;
+  openModal(`<h2>${stage===3?'Zamknij szansę jako wygraną':'Zamknij szansę jako przegraną'}</h2>
+  <p class="sub">Wybierz powód. Zostanie zapisany w analizie.</p>
+  <label class="field">Powód przeniesienia<select id="close_reason">${reasons.map(r=>`<option>${r}</option>`).join('')}</select></label>
+  <div class="modalactions"><button class="secondary" onclick="showOpp('${id}')">Wróć</button><button class="${stage===3?'primary':'danger'}" onclick="confirmCloseOpp('${id}',${stage})">Zapisz przeniesienie</button></div>`);
+}
+function confirmCloseOpp(id,stage){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  o.stage=stage;o.closeReason=val('close_reason');save();closeModal();render();toast('Szansa przeniesiona');
+}
+function editOpp(id){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  openModal(`<h2>Edytuj szansę sprzedaży</h2>
+  <div class="formgrid">
+    <label class="field">Nazwa szansy<input id="eo_name" value="${esc(o.name)}"></label>
+    <label class="field">Firma podrzędna / klient<select id="eo_company"><option value="">Wybierz</option>${db.companies.map(c=>`<option value="${c.id}" ${c.id===o.companyId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+    <label class="field">Firma nadrzędna / projekt<select id="eo_parent"><option value="">— brak —</option>${db.companies.map(c=>`<option value="${c.id}" ${c.id===o.parentCompanyId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+    <label class="field">Kwota PLN<input id="eo_value" type="number" value="${o.value||0}"></label>
+    <label class="field">Marża PLN<input id="eo_margin" type="number" value="${o.margin||0}"></label>
+    <label class="field">Marża %<input id="eo_marginPct" type="number" step="0.1" value="${o.marginPct||0}"></label>
+    <label class="field">Termin<input id="eo_date" type="date" value="${esc(o.date||'')}"></label><label class="field">Godzina<input id="eo_time" type="time" value="${esc(o.time||'10:00')}"></label>
+  </div>
+  <div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveOppEdit('${o.id}')">Zapisz</button></div>`);
+}
+function saveOppEdit(id){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  const name=val('eo_name'),companyId=val('eo_company'),parentCompanyId=val('eo_parent');
+  if(!name){toast('Podaj nazwę szansy');return}
+  if(!companyId){toast('Powiąż szansę z firmą');return}
+  if(companyId===parentCompanyId){toast('Firma nadrzędna i podrzędna nie mogą być tą samą firmą');return}
+  Object.assign(o,{name,companyId,parentCompanyId:parentCompanyId||'',value:+val('eo_value')||0,margin:+val('eo_margin')||0,marginPct:+val('eo_marginPct')||0,date:val('eo_date'),time:val('eo_time')});
+  if(o.stage<3&&o.date&&o.time){
+    let at=db.tasks.find(t=>t.opportunityId===o.id&&t.autoFromOpportunity);
+    let end=new Date(`${o.date}T${o.time}:00`);end.setMinutes(end.getMinutes()+30);
+    const type=o.stage===0?'Telefon / e-mail':'Follow-up po ofercie';
+    if(at)Object.assign(at,{companyId:o.companyId,date:o.date,startTime:o.time,endTime:end.toTimeString().slice(0,5),activityType:type,desc:type,completed:false});
+    else db.tasks.push({id:crypto.randomUUID(),desc:type,companyId:o.companyId,personId:'',opportunityId:o.id,date:o.date,startTime:o.time,endTime:end.toTimeString().slice(0,5),activityType:type,completed:false,autoFromOpportunity:true});
+  }
+  save();closeModal();render();toast('Szansa zapisana');
+}
+
+function stageTotal(i){return db.opps.filter(o=>o.stage===i).reduce((s,o)=>s+(+o.value||0),0)}
+function kanban(){return `<div class="head"><div><h1>Sprzedaż – Kanban</h1><p class="sub">Przeciągaj szanse między etapami. Ostatnie dwa etapy są zamknięciem.</p></div><button class="primary" onclick="addOpp()">＋ Dodaj szansę</button></div><div class="kanban">${stages.map((n,i)=>`<div class="column" ondragover="event.preventDefault()" ondrop="dropOpp(${i})"><div class="colhead">${i+1}. ${n}</div><div class="sum">${stageTotal(i).toLocaleString('pl-PL')} zł · ${db.opps.filter(o=>o.stage===i).length} szans</div>${db.opps.filter(o=>o.stage===i).map(o=>`<div class="opp ${i===3?'win':i===4?'loss':''}" draggable="true" onclick="showOpp('${o.id}')" ondragstart="dragId='${o.id}'><b>${esc(o.name)}</b><br><span class="sub">${esc(db.companies.find(c=>c.id===o.companyId)?.name||'Brak firmy')} · ${esc((db.companies.find(c=>c.id===o.companyId)?.people||[]).find(p=>p.id===o.personId)?.name||'Brak osoby')}</span><span class="sub">${esc(db.companies.find(c=>c.id===o.companyId)?.name||'')}</span><div class="money">${(+o.value||0).toLocaleString('pl-PL')} zł</div><div class="margin">Marża: ${(+o.margin||0).toLocaleString('pl-PL')} zł · ${(+o.marginPct||0)}%</div>${o.closeReason?`<div class="sub">Powód: ${esc(o.closeReason)}</div>`:''}</div>`).join('')}</div>`).join('')}</div>`}
+function companyPicker(prefix,selectedId=''){
+  const selected=db.companies.find(c=>c.id===selectedId);
+  return `<div class="company-picker">
+    <input id="${prefix}_search" autocomplete="off" placeholder="Wpisz min. 3 litery nazwy firmy..." value="${selected?esc(selected.name):''}" oninput="companySuggest('${prefix}')">
+    <input id="${prefix}" type="hidden" value="${selectedId||''}">
+    <div id="${prefix}_suggestions" class="company-suggestions"></div>
+  </div>`;
+}
+function companySuggest(prefix){
+  const input=document.getElementById(prefix+'_search'),box=document.getElementById(prefix+'_suggestions');
+  if(!input||!box)return;
+  const q=input.value.trim().toLowerCase();
+  if(q.length<3){box.innerHTML='';box.style.display='none';return}
+  const arr=db.companies.filter(c=>String(c.name||'').toLowerCase().includes(q)).slice(0,8);
+  box.innerHTML=arr.length?arr.map(c=>`<div class="company-suggestion" onclick="chooseCompany('${prefix}','${c.id}')"><strong>${esc(c.name)}</strong><span>${esc(c.city||'')} · NIP ${esc(c.nip||'')}</span></div>`).join(''):'<div class="company-suggestion empty-suggestion">Brak pasujących firm</div>';
+  box.style.display='block';
+}
+function chooseCompany(prefix,id){
+  const c=db.companies.find(x=>x.id===id);if(!c)return;
+  const input=document.getElementById(prefix+'_search'),hidden=document.getElementById(prefix),box=document.getElementById(prefix+'_suggestions');
+  if(input)input.value=c.name;
+  if(hidden)hidden.value=c.id;
+  if(box){box.innerHTML='';box.style.display='none'}
+}
+function clearCompanyIfChanged(prefix){
+  const input=document.getElementById(prefix+'_search'),hidden=document.getElementById(prefix);
+  if(!input||!hidden)return;
+  const c=db.companies.find(x=>x.id===hidden.value);
+  if(!c||input.value.trim()!==c.name)hidden.value='';
+}
+function addOpp(stage=0,cid=''){openModal(`<h2>＋ Nowa szansa sprzedaży</h2><div class="formgrid"><label class="field">Nazwa szansy<input id="op_name"></label><label class="field">Firma podrzędna / klient${companyPicker('op_company',cid)}</label><label class="field">Firma nadrzędna / projekt <span class="sub">(opcjonalnie)</span>${companyPicker('op_parent','')}</label><label class="field">Kwota PLN<input id="op_value" type="number"></label><label class="field">Marża PLN<input id="op_margin" type="number"></label><label class="field">Marża %<input id="op_marginPct" type="number" step="0.1"></label><label class="field">Termin<input id="op_date" type="date"></label><label class="field">Godzina<input id="op_time" type="time" value="10:00"></label></div><p class="sub">Wpisz minimum 3 litery nazwy firmy, aby zobaczyć podpowiedzi.</p><div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveOpp(${stage})">Dodaj</button></div>`)}function saveOpp(stage){clearCompanyIfChanged('op_company');clearCompanyIfChanged('op_parent');let name=val('op_name'),companyId=val('op_company'),parentCompanyId=val('op_parent');if(!name){toast('Podaj nazwę szansy');return}if(!companyId){toast('Wybierz firmę z podpowiedzi');return}if(companyId===parentCompanyId){toast('Firma nadrzędna i podrzędna nie mogą być tą samą firmą');return}const oppId=crypto.randomUUID(),oppDate=val('op_date'),oppTime=val('op_time');db.opps.push({id:oppId,name,companyId,parentCompanyId:parentCompanyId||'',value:+val('op_value')||0,margin:+val('op_margin')||0,marginPct:+val('op_marginPct')||0,date:oppDate,time:oppTime,stage});if(stage<3&&oppDate&&oppTime){let end=new Date(`${oppDate}T${oppTime}:00`);end.setMinutes(end.getMinutes()+30);db.tasks.push({id:crypto.randomUUID(),desc:stage===0?'Telefon / e-mail':'Follow-up po ofercie',companyId,personId:'',opportunityId:oppId,date:oppDate,startTime:oppTime,endTime:end.toTimeString().slice(0,5),activityType:stage===0?'Telefon / e-mail':'Follow-up po ofercie',completed:false,autoFromOpportunity:true})}save();closeModal();render();toast('Szansa dodana');return false}
+function dropOpp(stage){
+  let o=db.opps.find(x=>x.id===dragId);if(!o)return;
+  if(stage===3||stage===4){closeOppWithReason(o.id,stage);return}
+  o.stage=stage;o.closeReason='';save();render();
+}
+function closeOppWithReason(id,stage){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  const reasons=stage===3?wonReasons:lostReasons;
+  openModal(`<h2>${stage===3?'Zamknij szansę jako wygraną':'Zamknij szansę jako przegraną'}</h2>
+  <p class="sub">Przy zamknięciu podaj powód.</p>
+  <label class="field">Powód zamknięcia<select id="close_reason">${reasons.map(r=>`<option>${r}</option>`).join('')}</select></label>
+  <div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="${stage===3?'primary':'danger'}" onclick="confirmCloseOpp('${id}',${stage})">Zapisz zamknięcie</button></div>`);
+}
+function confirmCloseOpp(id,stage){
+  const o=db.opps.find(x=>x.id===id);if(!o)return;
+  o.stage=stage;o.closeReason=val('close_reason');save();closeModal();render();toast('Szansa zamknięta');
+}
+function analysis(){
+  const q=(document.getElementById('an_q')?.value||'').toLowerCase();
+  const sf=document.getElementById('an_stage')?.value??'all';
+  const cf=document.getElementById('an_company')?.value||'all';
+  const allTotal=db.opps.length||0;
+  const allWon=db.opps.filter(o=>o.stage===3);
+  const allLost=db.opps.filter(o=>o.stage===4);
+  const allOpen=db.opps.filter(o=>o.stage<3);
+  const allPipeline=allOpen.reduce((s,o)=>s+(+o.value||0),0);
+  const allWonValue=allWon.reduce((s,o)=>s+(+o.value||0),0);
+  const allLostValue=allLost.reduce((s,o)=>s+(+o.value||0),0);
+  let arr=db.opps.filter(o=>{
+    const companyNames=[db.companies.find(c=>c.id===o.companyId)?.name||'',db.companies.find(c=>c.id===o.parentCompanyId)?.name||''].join(' ').toLowerCase();
+    return (!q||o.name.toLowerCase().includes(q)||companyNames.includes(q))
+      &&(sf==='all'||String(o.stage)===sf)
+      &&(cf==='all'||o.companyId===cf||o.parentCompanyId===cf);
+  });
+  const total=db.opps.length||0;
+  const counts=stages.map((n,i)=>arr.filter(o=>o.stage===i).length);
+  const values=stages.map((n,i)=>arr.filter(o=>o.stage===i).reduce((s,o)=>s+(+o.value||0),0));
+  const won=arr.filter(o=>o.stage===3),lost=arr.filter(o=>o.stage===4);
+  const wonValue=won.reduce((s,o)=>s+(+o.value||0),0),lostValue=lost.reduce((s,o)=>s+(+o.value||0),0);
+  const wonMargin=won.reduce((s,o)=>s+(+o.margin||0),0),lostMargin=lost.reduce((s,o)=>s+(+o.margin||0),0);
+  const companyCounts=industries.map(ind=>db.companies.filter(c=>c.industry===ind).length);
+  const totalCompanies=db.companies.length||0;
+  const pieColors=['#2f80ed','#f2994a','#27ae60','#9b51e0','#eb5757','#56ccf2','#f2c94c'];
+  let deg=0;
+  const stops=companyCounts.map((n,i)=>{const a=totalCompanies?360*n/totalCompanies:0;const s=`${pieColors[i]} ${deg}deg ${deg+a}deg`;deg+=a;return s}).join(',');
+  const pie=totalCompanies?`conic-gradient(${stops})`:'#e8edf5';
+  return `<div class="head"><div><h1>Analiza</h1><p class="sub">Kontrola szans sprzedaży, etapów, powodów zamknięcia, pieniędzy i struktury klientów.</p></div></div>
+  <div class="grid4 analysis-summary">
+    <div class="kpi"><b>${allTotal}</b><span>Wszystkie szanse</span></div>
+    <div class="kpi"><b>${allPipeline.toLocaleString('pl-PL')} zł</b><span>Pipeline otwarty</span></div>
+    <div class="kpi"><b>${allWonValue.toLocaleString('pl-PL')} zł</b><span>Wartość wygrana</span></div>
+    <div class="kpi"><b>${allLostValue.toLocaleString('pl-PL')} zł</b><span>Wartość stracona</span></div>
+  </div>
+  <div class="card analysis-filter-card"><h2>Filtry</h2><div class="analysis-filters">
+    <label class="field">Szukaj<input id="an_q" value="${esc(q)}" oninput="analysisRefresh()" placeholder="Szansa lub firma"></label>
+    <label class="field">Etap<select id="an_stage" onchange="analysisRefresh()"><option value="all">Wszystkie etapy</option>${stages.map((s,i)=>`<option value="${i}" ${sf===String(i)?'selected':''}>${i+1}. ${s}</option>`).join('')}</select></label>
+    <label class="field">Firma<select id="an_company" onchange="analysisRefresh()"><option value="all">Wszystkie firmy</option>${db.companies.map(c=>`<option value="${c.id}" ${cf===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+  </div></div>
+  <div class="grid4">
+    <div class="kpi"><b>${arr.length}</b><span>Szans po filtrach / ${total} wszystkich</span></div>
+    <div class="kpi"><b>${wonValue.toLocaleString('pl-PL')} zł</b><span>Wygrane</span></div>
+    <div class="kpi"><b>${lostValue.toLocaleString('pl-PL')} zł</b><span>Stracone</span></div>
+    <div class="kpi"><b>${(wonValue-lostValue).toLocaleString('pl-PL')} zł</b><span>Bilans wartości</span></div>
+  </div>
+  <div class="card"><div class="section"><h2>Szanse według etapów</h2><span class="sub">${arr.length} / ${total}</span></div>
+    ${stages.map((s,i)=>{const pct=total?Math.round(counts[i]/total*100):0;return `<div class="row"><div><strong>${i+1}. ${s}</strong><br><span class="sub">${counts[i]} szans · ${pct}% wszystkich · ${values[i].toLocaleString('pl-PL')} zł</span></div><b>${counts[i]}/${total}</b></div>`}).join('')}
+  </div>
+  <div class="card"><h2>Wykres liczby szans</h2><div class="analysis-bars">${stages.map((s,i)=>`<div class="analysis-bar-wrap"><div class="analysis-bar-value">${counts[i]}</div><div class="analysis-bar ${i===3?'win':i===4?'loss':''}" style="height:${Math.max(4,counts[i]/Math.max(...counts,1)*190)}px"></div><div class="analysis-bar-label">${i+1}. ${s.replace('Zamknięte ','')}</div></div>`).join('')}</div><div class="analysis-legend"><span><i class="analysis-dot"></i>Otwarte</span><span><i class="analysis-dot win"></i>Wygrane</span><span><i class="analysis-dot loss"></i>Przegrane</span></div></div>
+  <div class="card"><h2>Firmy według branży</h2><p class="sub">${totalCompanies} firm łącznie</p><div class="industry-pie-wrap"><div class="industry-pie" style="background:${pie}"></div><div class="industry-legend">${industries.map((ind,i)=>`<div class="industry-item"><i class="industry-dot" style="background:${pieColors[i]}"></i><span>${ind}: <b>${companyCounts[i]}</b> (${totalCompanies?Math.round(companyCounts[i]/totalCompanies*100):0}%)</span></div>`).join('')}</div></div></div>
+  <div class="grid2"><div class="card"><h2>Wygrane</h2><p class="sub">Wartość: <b>${wonValue.toLocaleString('pl-PL')} zł</b></p><p class="sub">Marża: <b>${wonMargin.toLocaleString('pl-PL')} zł</b></p>${wonReasons.map(r=>`<div class="row"><span>${r}</span><b>${won.filter(o=>o.closeReason===r).length}</b></div>`).join('')}</div>
+  <div class="card"><h2>Przegrane</h2><p class="sub">Wartość: <b>${lostValue.toLocaleString('pl-PL')} zł</b></p><p class="sub">Marża: <b>${lostMargin.toLocaleString('pl-PL')} zł</b></p>${lostReasons.map(r=>`<div class="row"><span>${r}</span><b>${lost.filter(o=>o.closeReason===r).length}</b></div>`).join('')}</div></div>`;
+}
+function analysisRefresh(){
+  const y=window.scrollY;document.getElementById('app').innerHTML=analysis();window.scrollTo(0,y);
+}
+
+function notes(){return `<div class="head"><div><h1>Notatki</h1><p class="sub">Historia kontaktów firm i osób. Każda notatka musi być powiązana z firmą.</p></div><button class="primary" onclick="addNote()">＋ Dodaj notatkę</button></div><div class="card">${db.notes.slice().reverse().map(n=>`<div class="note"><b>${esc(db.companies.find(c=>c.id===n.companyId)?.name||'Ogólna')}</b> · ${esc(n.personName||'')}<br>${esc(n.text)}<br><small>${esc(n.date)}</small></div>`).join('')||'<p class="sub">Brak notatek.</p>'}</div>`}
+function reports(){let pipeline=db.opps.filter(o=>o.stage<3).reduce((s,o)=>s+(+o.value||0),0);return `<div class="head"><div class="report-brand">${crmBrand.logo?`<img class="report-logo" src="${crmBrand.logo}" alt="Logo CRM">`:''}<div><h1>${esc(crmBrand.name)}</h1><p class="sub">Raport CRM · ${new Date().toLocaleDateString('pl-PL')}</p><div class="report-meta">Raport przygotował: <b>${esc(userProfile.name)}</b></div></div></div><button class="primary" onclick="exportCSV()">＋ Eksport CSV</button></div><div class="grid4"><div class="kpi"><b>${db.companies.length}</b><span>Firm</span></div><div class="kpi"><b>${db.tasks.length}</b><span>Zadań</span></div><div class="kpi"><b>${db.opps.length}</b><span>Szans</span></div><div class="kpi"><b>${pipeline.toLocaleString('pl-PL')} zł</b><span>Pipeline</span></div></div><div class="grid2"><div class="card"><h2>Wygraliśmy</h2><p class="sub">${db.opps.filter(o=>o.stage===3).length} szans · <b>${db.opps.filter(o=>o.stage===3).reduce((s,o)=>s+(+o.value||0),0).toLocaleString('pl-PL')} zł</b></p></div><div class="card"><h2>Straciliśmy</h2><p class="sub">${db.opps.filter(o=>o.stage===4).length} szans · <b>${db.opps.filter(o=>o.stage===4).reduce((s,o)=>s+(+o.value||0),0).toLocaleString('pl-PL')} zł</b></p></div></div><div class="card"><div class="section"><div><h2>Raport tygodniowy</h2><p class="sub">Raport przygotowany przez osobę zalogowaną. Zapisz jako plik Word.</p></div><button class="plus" onclick="weekly()">＋</button></div></div>`}
+async function saveFileToDevice(filename,data,type,label){
+  const file=new File([data],filename,{type});
+  try{
+    if(window.showSaveFilePicker){
+      const handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description:label||'Plik',accept:{[type]:['.'+filename.split('.').pop()]}}]});
+      const writable=await handle.createWritable();await writable.write(data);await writable.close();toast('Zapisano plik');return true;
+    }
+  }catch(e){if(e?.name==='AbortError')return false;}
+  try{
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({title:filename,text:label||filename,files:[file]});toast('Wybierz „Zapisz w Plikach”, aby wskazać miejsce zapisu');return true;
+    }
+  }catch(e){if(e?.name==='AbortError')return false;}
+  const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},3000);toast('Plik gotowy – wybierz miejsce zapisu w systemie');return true;
+}
+function exportWeeklyData(){
+  const won=db.opps.filter(o=>o.stage===3),lost=db.opps.filter(o=>o.stage===4);
+  return `RAPORT TYGODNIOWY – ${crmBrand.name}\nRaport przygotował: ${userProfile.name}\nData: ${new Date().toLocaleDateString('pl-PL')}\n\nFirmy: ${db.companies.length}\nOsoby kontaktowe: ${db.companies.reduce((n,c)=>n+(c.people||[]).length,0)}\nZadania: ${db.tasks.length}\nSzanse: ${db.opps.length}\nPipeline: ${db.opps.filter(o=>o.stage<3).reduce((s,o)=>s+(+o.value||0),0)} zł\nWygrane: ${won.reduce((s,o)=>s+(+o.value||0),0)} zł\nStracone: ${lost.reduce((s,o)=>s+(+o.value||0),0)} zł`;
+}
+async function weekly(){
+  const now=new Date(),date=now.toLocaleDateString('pl-PL').replace(/\./g,'-');
+  const safe=(userProfile.name||'Uzytkownik').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ_-]+/g,'_');
+  const text=exportWeeklyData();
+  const html=`<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Raport tygodniowy – ${esc(crmBrand.name)}</title><style>body{font-family:Arial,sans-serif;padding:35px;color:#172554}h1{font-size:28px}p{font-size:15px;line-height:1.6}.box{padding:18px;border:1px solid #ddd;border-radius:12px;margin-top:18px;white-space:pre-line}</style></head><body><h1>Raport tygodniowy – ${esc(crmBrand.name)}</h1><p>Raport przygotował: <b>${esc(userProfile.name)}</b><br>Data: ${now.toLocaleDateString('pl-PL')}</p><div class="box">${esc(text)}</div></body></html>`;
+  await saveFileToDevice(`Raport_tygodniowy_${safe}_${date}.doc`,html,'application/msword','Dokument Word');
+}
+async function exportCSV(){let rows=[['Firma','NIP','Ulica','Miejscowość','Kod','Kraj','Województwo','Osoba','Stanowisko','Telefon','E-mail'],...db.companies.flatMap(c=>(c.people?.length?c.people:[{}]).map(p=>[c.name,c.nip,c.street,c.city,c.zip,c.country,c.province,p.name,p.position,p.phone,p.email]))];let csv=rows.map(r=>r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(';')).join('\n');const now=new Date(),date=now.toLocaleDateString('pl-PL').replace(/\./g,'-');const safe=(userProfile.name||'Uzytkownik').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ_-]+/g,'_');await saveFileToDevice(`CRM_Eksport_${safe}_${date}.csv`,'\ufeff'+csv,'text/csv;charset=utf-8','Eksport CSV')}
+async function backup(){return exportSupervisorPreview()}
+function download(name,data,type){saveFileToDevice(name,data,type,'Plik')}
+
+async function exportSupervisorPreview(){
+  const now=new Date(),date=now.toLocaleDateString('pl-PL').replace(/\./g,'-');
+  const safe=(userProfile.name||'Uzytkownik').replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ_-]+/g,'_');
+  const filename=`Kopia_dla_przelozonego_${safe}_${date}.html`;
+  const snapshot={version:'V23',exportedAt:now.toISOString(),userProfile,crmBrand,db};
+  const source=document.documentElement.outerHTML;
+  const payload=JSON.stringify(snapshot).replace(/</g,'\\u003c');
+  const injected=`<script>window.__CRM_READONLY__=true;window.__CRM_SNAPSHOT__=${payload};<\\/script>`;
+  const marker='<!-- CRM READONLY SNAPSHOT -->';
+  let html=source.replace(marker,marker+injected);
+  if(html===source) html=source.replace('<script>',''+marker+injected+'<script>',1);
+  html=html.replace(/<title>[^<]*<\/title>/,'<title>${esc(crmBrand.name)} – kopia dla przełożonego</title>');
+  await saveFileToDevice(filename, '<!DOCTYPE html>\\n'+html, 'text/html;charset=utf-8', 'Kopia dla przełożonego');
+}
+function quickAdd(){openModal(`<h2>＋ Dodaj</h2><div class="actions"><button class="primary" onclick="closeModal();addCompany()">＋ Firma</button><button class="primary" onclick="closeModal();addTask()">＋ Zadanie</button><button class="primary" onclick="closeModal();addOpp()">＋ Szansa</button><button class="primary" onclick="closeModal();addNote()">＋ Notatka</button></div>`)}
+
+function editBrand(){
+  openModal(`<h2>Ustawienia CRM</h2>
+  <p class="sub">Każda firma może mieć własną nazwę i logo CRM.</p>
+  <label class="field">Nazwa CRM<input id="br_name" value="${esc(crmBrand.name)}"></label>
+  <label class="field">Opis pod nazwą<input id="br_subtitle" value="${esc(crmBrand.subtitle||'')}"></label>
+  <label class="upload-box"><span>＋ Dodaj / zmień logo CRM</span><input id="brand_logo_file" type="file" accept="image/*" onchange="readBrandLogo(this)"></label>
+  ${crmBrand.logo?`<div class="modalactions"><button class="danger" onclick="removeBrandLogo()">Usuń logo</button></div>`:''}
+  <div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveBrand()">Zapisz</button></div>`);
+}
+function readBrandLogo(input){
+  const file=input.files&&input.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Wybierz plik graficzny');return}
+  const reader=new FileReader();reader.onload=()=>{crmBrand.logo=reader.result;persistBrand();closeModal();renderBrand();toast('Logo CRM zapisane')};reader.readAsDataURL(file);
+}
+function removeBrandLogo(){crmBrand.logo='';persistBrand();closeModal();renderBrand();toast('Logo CRM usunięte')}
+function saveBrand(){
+  const name=val('br_name'),subtitle=val('br_subtitle');
+  if(!name){toast('Podaj nazwę CRM');return}
+  crmBrand.name=name;crmBrand.subtitle=subtitle;persistBrand();closeModal();renderBrand();toast('Ustawienia CRM zapisane');
+}
+function renderBrand(){
+  const n=document.getElementById('brandName'),s=document.getElementById('brandSubtitle'),l=document.getElementById('brandLogo');
+  if(n)n.textContent=crmBrand.name;if(s)s.textContent=crmBrand.subtitle||'';
+  if(l)l.innerHTML=crmBrand.logo?`<img class="brand-logo" src="${crmBrand.logo}" alt="Logo CRM">`:`<span class="brand-mark">◇</span>`;
+}
+
+function editProfile(){
+  openModal(`<h2>Profil użytkownika</h2>
+  <p class="sub">Te dane są zapisane lokalnie na tym urządzeniu.</p>
+  <label class="field">Imię i nazwisko<input id="pr_name" value="${esc(userProfile.name)}"></label>
+  <label class="field">Inicjały<input id="pr_initials" maxlength="4" value="${esc(userProfile.initials)}"></label>
+  <label class="field">Stanowisko<input id="pr_position" value="${esc(userProfile.position||'')}"></label>
+  <div class="modalactions"><button class="secondary" onclick="closeModal()">Anuluj</button><button class="primary" onclick="saveProfile()">Zapisz</button></div>`);
+}
+function saveProfile(){
+  const name=val('pr_name'), initials=val('pr_initials').toUpperCase(), position=val('pr_position');
+  if(!name){toast('Podaj imię i nazwisko');return}
+  if(!initials){toast('Podaj inicjały');return}
+  userProfile={name,initials,position};
+  saveUser();closeModal();render();toast('Profil zapisany');
+}
+
+render();
+</script></body></html>
